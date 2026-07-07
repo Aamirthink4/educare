@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Payment Receipt</title>
+
+    <style>
+        body {
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* OUTER BORDER */
+        .receipt-wrapper {
+            border: 2px solid #0b74de;
+            margin: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            background: #0b74de;
+            padding: 15px;
+            color: #fff;
+        }
+
+        .logo {
+            /* width: 240px; */
+            /* ideal for PDF */
+            height: auto;
+            display: block;
+        }
+
+
+        /* CONTENT */
+        .container {
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #0b74de;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #f5f7fa;
+            padding: 10px;
+            width: 35%;
+            border: 1px solid #ddd;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .status-success {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="receipt-wrapper">
+
+        <!-- HEADER -->
+        <div class="header">
+            <table width="100%">
+                <tr>
+                    <td style="vertical-align: middle;">
+                        <img src="logo .png" class="logo img-fluid w-100">
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="container">
+
+            <div class="title">Payment Receipt</div>
+
+            <table>
+                <tr>
+                    <th>Candidate Name</th>
+                    <td>{{ $enroll->candidate_name }}</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>{{ $enroll->email }}</td>
+                </tr>
+                <tr>
+                    <th>Mobile</th>
+                    <td>{{ $enroll->phone }}</td>
+                </tr>
+                <tr>
+                    <th>Course Name</th>
+                    <td>{{ $enroll->course }}</td>
+                </tr>
+
+                <tr>
+                    <th>Your Batch</th>
+                    <td>{{ $enroll->batch->batch_name ?? 'N/A' }}</td>
+                </tr>
+
+                <tr>
+                    <th>Order ID</th>
+                    <td>{{ $enroll->order_id }}</td>
+                </tr>
+                <tr>
+                    <th>Amount Paid</th>
+                    <td>₹ {{ number_format($enroll->amount, 2) }}</td>
+                </tr>
+                <tr>
+                    <th>Payment Status</th>
+                    <td class="status-success">SUCCESS</td>
+                </tr>
+                <tr>
+                    <th>Date</th>
+                    <td>{{ now()->format('d M Y') }}</td>
+                </tr>
+            </table>
+
+            <div class="footer">
+                This is a system generated receipt.<br>
+                © {{ date('Y') }} SkillsGrow
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

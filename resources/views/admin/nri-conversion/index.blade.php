@@ -1,0 +1,81 @@
+@extends('admin.layouts.master')
+
+@section('content')
+
+<div class="card p-4">
+
+    <div class="d-flex justify-content-between mb-3">
+
+        <h4>NRI Conversion Points</h4>
+
+        <a href="{{ route('admin.nri-conversion.create') }}"
+            class="btn btn-primary">
+            Add
+        </a>
+
+    </div>
+
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Point</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach($items as $item)
+
+            <tr>
+
+                <td>{{ $loop->iteration }}</td>
+
+                <td>{{ $item->point }}</td>
+
+                <td>
+
+                    <span class="badge {{ $item->status ? 'bg-success':'bg-danger' }}">
+                        {{ $item->status ? 'Active':'Inactive' }}
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <a href="{{ route('admin.nri-conversion.edit',$item) }}"
+                        class="btn btn-sm btn-primary">
+                        Edit
+                    </a>
+
+                    <form method="POST"
+                        action="{{ route('admin.nri-conversion.destroy',$item) }}"
+                        class="d-inline">
+
+                        @csrf
+                        @method('DELETE')
+
+                        <button class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            @endforeach
+
+        </tbody>
+
+    </table>
+
+    {{ $items->links() }}
+
+</div>
+
+@endsection
